@@ -1913,6 +1913,7 @@ ntp_config()
 
 nfs_client_config()
 {
+    # auto-autofs-nfs-setup enables nfsclient, statd, and lockd as well
     auto-autofs-nfs-setup || true
     cat << EOM
 
