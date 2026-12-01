@@ -11,7 +11,7 @@
 ##########################################################################
 
 # Important remaining run times
-critical_time=5
+critical_percent=5
 warning_time=15
 low_time=30
 low_percent=40
@@ -56,8 +56,8 @@ done
 
 if [ $ac_power = 0 ]; then
     if [ $time -ge 0 ]; then
-	if [ $time -le $critical_time ]; then
-	    printf "Battery down to $critical_time minutes $(date)\n"
+	if [ $percent -le $critical_percent ]; then
+	    printf "Battery down to ${critical_percent}%  $(date)\n"
 	
 	    # Recheck for external power before shutting down
 	    ac_power=$( /sbin/sysctl -n hw.acpi.acline )
