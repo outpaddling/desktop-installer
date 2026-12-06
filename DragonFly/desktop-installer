@@ -2896,7 +2896,7 @@ if [ $latest_packages = y ]; then
     exec desktop-installer "$@"
 else
     # Just update if necessary, don't report
-    auto-check-ports-branch
+    auto-sync-ports-branch
     
     # Update base system and ports
 
