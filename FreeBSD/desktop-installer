@@ -2836,7 +2836,7 @@ simplistic.
 
 Many people believe that Wayland is the future of Unix graphics.
 Some Linux distributions have announced that XWindows support will
-be discontinued in the near future.  Many others beg to differ.
+be discontinued in the future.  Many others beg to differ.
 The XLibre project is aimed at modernizing the X Window System, and
 has a growing team of over 500 developers.
 
@@ -2891,7 +2891,9 @@ if [ $Graphics = X11 ]; then
     while [ 0$x11_selection != 01 ] && [ 0$x11_selection != 02 ]; do
 	cat << EOM
 
-The Xorg project is being deprecated and new development is now minimal.
+The Xorg project is being deprecated and new feature development is now
+minimal.  That said, no end-of-support date has been announced, and the
+project continues to receive bug fixes and security updates.
 
 The Xlibre project is a community-driven fork of Xorg that is being
 actively developed, with new features, fixes, and other improvements being
@@ -2900,8 +2902,8 @@ added regularly.
 Support for Xlibre on FreeBSD is young, but very few known issues remain.
 Xorg, while no longer under active development, is stable and well-tested.
 
-1.. Use the stable Xorg X11 server
-2.. Use the experimental Xlibre X11 server
+1.. Use the time-tested and stable Xorg X11 server
+2.. Use the newer and actively developed Xlibre X11 server
 
 EOM
 
