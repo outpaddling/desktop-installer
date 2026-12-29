@@ -161,24 +161,6 @@ hyprland_config()
     auto-devd-mount-setup || true
 }
 
-##########################################################################
-#   Function description:
-#       Configure the hikari compositor
-#       
-#   History:
-#   Date        Name        Modification
-#   2026-01-27  J Bacon     Begin
-##########################################################################
-
-hikari_config()
-{
-    # Don't use install_packages: Wayland ports are currently under X11, which may change
-    pkg install -y hikari alacritty \
-		   dmenu-wayland dmenu foot fuzzel zathura zathura-pdf-poppler
-    auto-mark-package-critical hikari alacritty
-    wayland_config
-    auto-devd-mount-setup || true
-}
 
 ##########################################################################
 #   Function description:
@@ -522,33 +504,44 @@ EOM
     # Don't use install_packages: Wayland ports are currently under X11, which may change
     pkg install -y pavucontrol waybar
     
-    while [ 0$selection != 01 ] && [ 0$selection != 02 ]; do
+    while [ 0$selection != 01 ] && [ 0$selection != 01 ]; do
 	cat << EOM
 
 ===========================================================================
 Choose a display manager:
 
-1.. Ly
+This menu is a placeholder for future expansion.  Currently, there are
+two display managers that should theoretically work with Wayland:
 
-    Simple, text-based login screen on ttyv1.
-    May reveal user names on login screen, which is not secure on public
-    computers.  See documentation and adjust configuration if necessary.
-    Supports multiple desktop environments.
-    
-2.. No display manager.
+Ly      - Text based DM
+SDDM    - GUI DM
+
+Neither works reliably, so for now, log in on the text console
+and start your Wayland session manually following instructions
+in the documentation.  Display managers will be added here once
+they become stable and robust.
+
+1.. No display manager.
 
     I will start my Wayland sessions from the command line.
 ===========================================================================
 
 EOM
+
+# 1.. Ly
+# 
+#     Simple, text-based login screen on ttyv1.
+#     May reveal user names on login screen, which is not secure on public
+#     computers.  See documentation and adjust configuration if necessary.
+#     Supports multiple desktop environments.
 	selection=$(auto-ask ly-sddm "Display manager selection? " 1)
 	case $selection in
+	# 1)
+	#     dm_msg
+	#     auto-ly-enable
+	#     DISPLAY_MANAGER=ly
+	#     ;;
 	1)
-	    dm_msg
-	    auto-ly-enable
-	    DISPLAY_MANAGER=ly
-	    ;;
-	2)
 	    DISPLAY_MANAGER=none
 	    ;;
 	*)
