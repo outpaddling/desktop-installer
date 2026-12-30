@@ -254,7 +254,6 @@ install_x11()
     # modules we want.
     
     # auto-gpu-setup will install Intel, AMD/ATI, or nVidia drivers
-    # FIXME: xlibre-server must be explicitly installed to replace xorg-server
     install_packages \
 	x11/$X11_PKG \
 	x11-servers/$X11_PKG-server \
@@ -1443,7 +1442,12 @@ EOM
 	
 	install_packages x11/sddm
 	auto-mark-package-critical sddm
-	cp $DATADIR/SDDM/sddm.conf $LOCALBASE/etc
+	# FIXME: Update the sddm .conf files in the desktop-installer repo
+	# if wayland-installed && ! xorg-installed && ! xlibre-installed; then
+	#   cp $DATADIR/SDDM/sddm.conf.wayland $LOCALBASE/etc/sddm.conf
+	# else
+	#   cp $DATADIR/SDDM/sddm.conf.x11 $LOCALBASE/etc/sddm.conf
+	# fi
 	if auto-service-enabled sddm; then
 	    service sddm restart
 	else

@@ -1294,7 +1294,6 @@ EOM
 	
 	install_packages x11/sddm
 	auto-mark-package-critical sddm
-	cp $DATADIR/SDDM/sddm.conf $LOCALBASE/etc
 	if auto-service-enabled sddm; then
 	    service sddm restart
 	else
