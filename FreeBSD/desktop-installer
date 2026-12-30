@@ -2785,6 +2785,16 @@ fi
 # Also avoid potential issues like disappearing CWD
 cd
 
+cat << EOM
+
+Note:
+
+KDE Plasma as of version 6.8 runs only on Wayland.  XWindows support
+has been dropped for Plasma sessions, though other KDE apps will still run
+under other X11-based desktop environments.
+
+EOM
+
 printf "Would you like to know more about Wayland graphics? y/[n] "
 read wayland
 if [ 0"$wayland" = 0y ]; then
@@ -3267,14 +3277,13 @@ EOM
 5.. Gnome desktop (feature-rich and resource-intensive, 4 GiB RAM min)
 6.. Gnome-Lite desktop (4 GiB RAM min)
 7.. IceWM lightweight window manager
-8.. KDE Plasma desktop (feature-rich and resource-intensive, 2 GiB RAM min)
-9.. Lumina lightweight desktop (very fast, developed on BSD)
-10. LXDE lightweight desktop (replaced by LXQT, but still maintained)
-11. LXQT lightweight desktop
-12. MATE desktop (Gnome 2 derivative, 2 GiB RAM min)
-13. WindowMaker lightweight window manager
-14. XFCE4 lightweight desktop
-15. Custom (enter your own category/port and session command)
+8.. Lumina lightweight desktop (very fast, developed on BSD)
+9.. LXDE lightweight desktop (replaced by LXQT, but still maintained)
+10. LXQT lightweight desktop
+11. MATE desktop (Gnome 2 derivative, 2 GiB RAM min)
+12. WindowMaker lightweight window manager
+13. XFCE4 lightweight desktop
+14. Custom (enter your own category/port and session command)
 EOM
 	custom=15
     fi
@@ -3433,38 +3442,30 @@ else
 	icewm_config
 	;;
     8)
-	DESKTOP=kde
-	kde_config
-	;;
-    #9)
-    #    DESKTOP=kodi
-    #    kodi_config
-    #    ;;
-    9)
 	DESKTOP=lumina
 	lumina_config
 	;;
-    10)
+    9)
 	DESKTOP=lxde
 	lxde_config
 	;;
-    11)
+    10)
 	DESKTOP=lxqt
 	lxqt_config
 	;;
-    12)
+    11)
 	DESKTOP=mate
 	mate_config
 	;;
-    13)
+    12)
 	DESKTOP=wmaker
 	wmaker_config
 	;;
-    14)
+    13)
 	DESKTOP=xfce4
 	xfce_config
 	;;
-    15)
+    14)
 	DESKTOP=other
 	other_config
 	;;
