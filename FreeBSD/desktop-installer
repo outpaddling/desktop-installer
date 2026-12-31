@@ -513,6 +513,8 @@ Choose a display manager:
 
     May reveal user names on login screen, which is not secure on public
     computers.  Supports multiple desktop environments.
+    
+    * May still have some stability issues with Wayland.
 
 2.. No display manager.
 
