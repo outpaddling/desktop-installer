@@ -540,6 +540,7 @@ EOM
     if [ $DISPLAY_MANAGER != none ]; then
 	${DISPLAY_MANAGER}_config
     fi
+    pause
 }
 
 
@@ -1435,12 +1436,20 @@ EOM
 	
 	install_packages x11/sddm
 	auto-mark-package-critical sddm
-	# FIXME: Update the sddm .conf files in the desktop-installer repo
-	# if wayland-installed && ! xorg-installed && ! xlibre-installed; then
-	#   cp $DATADIR/SDDM/sddm.conf.wayland $LOCALBASE/etc/sddm.conf
-	# else
-	#   cp $DATADIR/SDDM/sddm.conf.x11 $LOCALBASE/etc/sddm.conf
-	# fi
+	# Running SDDM under Wayland is unstable as of 2026-12-30
+	# It seems to work in a minimal Wayland-only environment, but freezes the
+	# screen in the presence of other packages, maybe Xorg/Xlibre?
+	# It also requires editing /usr/local/etc/sddm.conf, which will be fragile.
+	# Install an X11 server to run SDDM.  It can still run Wayland DEs,
+	# and this opens the option of having Wayland and X11 DEs installed together.
+	# FIXME: Find the minimum packages to support sddm (xorg-server + ??).
+	# The xorg metapackage probably installs a lot of unnecessary baggage.
+	# With just xorg-server, mouse and keyboard input don't work.
+	if ! auto-package-installed xorg && ! auto-package-installed xlibre; then
+	    # FIXME: Option to select xlibre?
+	    install_packages x11/xorg
+	    auto-mark-package-critical x11/xorg
+	fi
 	if auto-service-enabled sddm; then
 	    service sddm restart
 	else
