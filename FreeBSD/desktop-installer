@@ -1448,7 +1448,7 @@ EOM
 	if ! auto-package-installed xorg && ! auto-package-installed xlibre; then
 	    # FIXME: Option to select xlibre?
 	    install_packages x11/xorg
-	    auto-mark-package-critical x11/xorg
+	    auto-mark-package-critical xorg
 	fi
 	if auto-service-enabled sddm; then
 	    service sddm restart
