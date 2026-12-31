@@ -492,6 +492,9 @@ EOM
 	if [ 0$configure_graphics != 0n ]; then
 	    auto-gpu-setup
 	    touch $CONFIG_DIR/gpu-done
+	    for module in drm $(awk -F = '$1 == "kld_list" { print $2 }' /etc/rc.conf | tr -d '"'); do
+		kldload $module || true
+	    done
 	fi
     fi
 
@@ -673,6 +676,9 @@ EOM
 	if [ 0$configure_graphics != 0n ]; then
 	    auto-gpu-setup
 	    touch $CONFIG_DIR/gpu-done
+	    for module in drm $(awk -F = '$1 == "kld_list" { print $2 }' /etc/rc.conf | tr -d '"'); do
+		kldload $module || true
+	    done
 	fi
     fi
     
