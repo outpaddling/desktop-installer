@@ -492,9 +492,6 @@ EOM
 	if [ 0$configure_graphics != 0n ]; then
 	    auto-gpu-setup
 	    touch $CONFIG_DIR/gpu-done
-	    for module in drm $(awk -F = '$1 == "kld_list" { print $2 }' /etc/rc.conf | tr -d '"'); do
-		kldload $module || true
-	    done
 	fi
     fi
 
@@ -543,7 +540,6 @@ EOM
     if [ $DISPLAY_MANAGER != none ]; then
 	${DISPLAY_MANAGER}_config
     fi
-    pause
 }
 
 
@@ -676,9 +672,6 @@ EOM
 	if [ 0$configure_graphics != 0n ]; then
 	    auto-gpu-setup
 	    touch $CONFIG_DIR/gpu-done
-	    for module in drm $(awk -F = '$1 == "kld_list" { print $2 }' /etc/rc.conf | tr -d '"'); do
-		kldload $module || true
-	    done
 	fi
     fi
     
@@ -1227,6 +1220,20 @@ EOM
 
 
 ##########################################################################
+#   Function description:
+#       Load modules listed in kld_list, mainly DRM modules to
+#       allow Wayland/X11 to run.
+##########################################################################
+
+drm_load()
+{
+    for module in drm $(awk -F = '$1 == "kld_list" { print $2 }' /etc/rc.conf | tr -d '"'); do
+	kldload $module || true
+    done
+}
+
+
+##########################################################################
 #   Enable XDM.  Note that KDE uses sddm and Gnome uses gdm, so this is
 #   for XFCE4 and other lightweight desktops.
 ##########################################################################
@@ -1272,6 +1279,7 @@ xdm_config()
 	    
 	    # Enable xdm
 	    dm_msg
+	    drm_load
 	    auto-xdm-toggle on
 	    kill -HUP 1
 	fi
@@ -1306,6 +1314,7 @@ EOM
 	xdm_disable
 	slim_disable
 	sddm_disable
+	drm_load
 	auto-enable-service gdm desktop-installer
     fi
 }
@@ -1407,6 +1416,7 @@ EOM
 	xdm_disable
 	gdm_disable
 	sddm_disable
+	drm_load
 	auto-enable-service slim desktop-installer
 	# exit 0
     fi
@@ -1456,6 +1466,7 @@ EOM
 	    install_packages x11/xorg
 	    auto-mark-package-critical xorg
 	fi
+	drm_load
 	if auto-service-enabled sddm; then
 	    service sddm restart
 	else
