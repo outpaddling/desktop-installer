@@ -1,6 +1,5 @@
 
-Switch Xorg <-> Xlibre
-    Reinstall video drivers
+auto-ask: x11-selection -> desktop-installer-x11-selection
 
 lxqt: "Leave" doesn't work during X11 test
     Buttons are also blank text
